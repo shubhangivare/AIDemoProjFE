@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f5f7;
+}
+
+.container {
+    width: 96%;
+    max-width: 1500px;
+    margin: 25px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 34px;
+}
+
+.prompt-container {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+textarea {
+    flex: 1;
+    resize: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 15px;
+    min-height: 90px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #4a90e2;
+}
+
+button {
+
+    width: 180px;
+    height: 48px;
+
+    border: none;
+    background: #777;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .25s;
+}
+
+button:hover {
+
+    background: #555;
+
+}
+
+button:disabled {
+
+    cursor: not-allowed;
+    opacity: .7;
+
+}
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 12px;
+
+    border-top: 5px solid;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+
+    padding: 22px;
+
+    min-height: 430px;
+
+}
+
+.card h2 {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    font-size: 24px;
+
+}
+
+label {
+
+    font-weight: bold;
+
+    color: #444;
+
+}
+
+.response {
+
+    margin-top: 15px;
+
+    border: 1px solid #ececec;
+
+    border-radius: 8px;
+
+    min-height: 290px;
+
+    padding: 18px;
+
+    white-space: pre-wrap;
+
+    color: #444;
+
+    background: #fafafa;
+
+}
+
+.response span {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 100%;
+
+    color: #b1b1b1;
+
+    font-style: italic;
+
+}
+
+@media(max-width:992px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.prompt-container{
+
+flex-direction:column;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}

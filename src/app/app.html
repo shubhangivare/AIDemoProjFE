@@ -1,0 +1,70 @@
+<div class="container">
+
+    <h1>
+        Exploring Different LLM Models
+    </h1>
+
+    <div class="prompt-container">
+
+        <textarea
+            [ngModel]="prompt()"
+            (ngModelChange)="prompt.set($event)"
+            placeholder="Enter a prompt to send to all models..."
+            rows="4"></textarea>
+
+        <button
+            (click)="compareModels()"
+            [disabled]="loading()">
+            {{ loading() ? 'Loading...' : 'Compare All Models' }}
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+        @for(card of llmCards(); track card.id){
+
+        <div
+            class="card"
+            [style.border-top-color]="card.borderColor">
+
+            <h2
+                [style.color]="card.borderColor">
+
+                {{card.title}}
+
+            </h2>
+
+            <label>
+
+                Response:
+
+            </label>
+
+            <div class="response">
+
+                @if(card.response){
+
+                {{card.response}}
+
+                }
+                @else{
+
+                <span>
+
+                    Response will appear here
+
+                </span>
+
+                }
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+</div>
