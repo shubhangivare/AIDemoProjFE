@@ -29,7 +29,7 @@ export class App {
   llmCards = signal<LLMCard[]>([
     {
       id: 1,
-      title: 'OpenAI (GPT-4o)',
+      title: 'Gemini',
       borderColor: '#2ecc71',
       response: ''
     },
@@ -56,14 +56,14 @@ export class App {
     this.loading.set(true);
 
     forkJoin({
-      openai: this.llmService.getResponse('ollama', this.prompt())
-      //gemma: this.llmService.getResponse('ollama', this.prompt()),
+      openai: this.llmService.getResponse('ollama', this.prompt()),
+      gemini: this.llmService.getResponse('gemini', this.prompt())
     }).subscribe({
 
       next: (result) => {
 
         this.llmCards.update(cards => {
-
+          cards[0].response = result.gemini;
           cards[2].response = result.openai;
 
           return [...cards];
